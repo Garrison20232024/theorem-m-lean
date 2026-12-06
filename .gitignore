@@ -1,0 +1,17 @@
+# Lake build artifacts
+.lake/
+/build/
+
+# Lean compiled files
+*.olean
+*.ilean
+*.ilean
+*.trace
+*.o
+*.a
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

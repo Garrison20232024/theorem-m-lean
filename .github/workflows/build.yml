@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: lake build (independent kernel check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
+
+      - name: Guardrails (no sorry / no admit)
+        run: bash scripts/check-guardrails.sh
+
+      # lean-action installs elan at the pinned lean-toolchain, fetches the
+      # Mathlib precompiled cache, runs `lake build`, and (leanchecker) replays
+      # the environment through an independent kernel for external confirmation.
+      - name: Build and independent kernel check
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          leanchecker: true

@@ -1,0 +1,18 @@
+# Axiom audit for Theorem M
+
+Command: #print axioms (Lean 4, toolchain leanprover/lean4:v4.37.0-rc2,
+Mathlib rev 8f06a260d864020fa3fcccb06aed16a65aec34fb)
+
+Result for every theorem in TheoremM.lean:
+
+  bkm_Xdir_eq_one        : [propext, Classical.choice, Quot.sound]
+  hess_eq_four_bkm       : [propext, Classical.choice, Quot.sound]
+  relEntropy_closed_form : [propext, Classical.choice, Quot.sound]
+  zeta_form              : [propext, Classical.choice, Quot.sound]
+
+Notes:
+- No theorem depends on `sorryAx`; there is no `sorry`/`admit` anywhere in the
+  source (enforced by scripts/check-guardrails.sh and CI).
+- No custom axioms are introduced.
+- propext, Classical.choice and Quot.sound are the three standard axioms of the
+  Lean 4 kernel; Classical.choice is the only non-constructive one.

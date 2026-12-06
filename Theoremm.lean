@@ -23,7 +23,7 @@ import Mathlib.Tactic.FieldSimp
 
 open Matrix
 
-noncomputable section TheoremM
+noncomputable section Theoremm
 
 /-- 2x2 real matrices, the finite-dimensional type-I1 factor M2 in the paper. -/
 abbrev M2 := Matrix (Fin 2) (Fin 2) Real
@@ -139,4 +139,4 @@ theorem zeta_form (r : Real) (hr0 : 0 ≤ r) (hr1 : r < 1) :
 
 end RelativeEntropy
 
-end TheoremM
+end Theoremm
